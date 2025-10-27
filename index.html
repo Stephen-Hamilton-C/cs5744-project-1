@@ -1,11 +1,1614 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Immersive Real Estate VR Platform</title>
-        <link rel="stylesheet" href="css/styles.css">
-    </head>
-    <body>
-        <h1>Hello, world!</h1>
-    </body>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Immersive Real Estate VR Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="doc.css" />
+</head>
+
+<body>
+  <nav>
+    <ul>
+      <li><a href="#background" class="nav-link active">Background</a></li>
+      <li><a href="#use-cases" class="nav-link">Use Cases</a></li>
+      <li><a href="#requirements" class="nav-link">Requirements</a></li>
+      <li><a href="#high-level-design" class="nav-link">High-Level Design</a></li>
+      <li><a href="#modules" class="nav-link">Modules</a></li>
+      <li><a href="#traceability-matrix" class="nav-link">Traceability Matrix</a></li>
+      <li><a href="#architecture-decision-record" class="nav-link">Architecture Decision Record</a>
+      </li>
+      <li><a href="#conclusion" class="nav-link">Conclusion</a></li>
+      <li><a href="full-text.pdf" target="_blank" class="download"
+          download="immersive-real-estate-vr-platform.pdf">
+          <img src="images/download.svg" alt="Download" />
+          <span>Full Text</span>
+        </a></li>
+    </ul>
+  </nav>
+
+  <div class="container doc-content">
+    <div id="background" class="page active">
+      <div>
+        <p class="c1 c5 c23"><span class="c7"></span></p>
+      </div>
+      <p class="c35 c5"><span class="c39 c0 c54">Project 1: Immersive Real Estate VR Platform</span>
+      </p>
+      <p class="c35 c5"><span class="c0 c9">Team Members:</span><span class="c30 c9">&nbsp;Mary,
+          Sonny, Stephen, Desiree,
+          Denise<br></span><span class="c0 c9">Course:</span><span class="c30 c9">&nbsp;CS
+          5744 &nbsp;Software Design
+          &amp; Quality<br></span><span class="c0 c9">Date:</span><span class="c7">&nbsp;2025-10-27</span></p>
+      <h1 class="c10 c5" id="h.ez8rsxih2p4l"><span class="c8">1. Background</span></h1>
+      <p class="c15 c5"><span class="c11">Problem Statement</span></p>
+      <p class="c15 c5"><span class="c2">If you&rsquo;ve ever had to search for a new home in a
+          distant city, you&rsquo;ve
+          experienced first-hand the challenges that face both buyers and sellers. Finding
+          the new home for you means
+          matching a number of criteria such as the local school system, the length of
+          your commute, the prevalence of
+          crime or anti-social activities, the proximity of recreational activities such
+          as swimming, hiking, theater,
+          restaurants, and museums, and the ability to take day trips to nearby-cities.
+          &nbsp;Most of these elements
+          can be evaluated using Google maps, Yelp, and local news reports or other
+          sources of information readily
+          available on the Internet.</span></p>
+      <p class="c15 c5"><span class="c2">But choosing a new home also involves some subjective
+          criteria. &nbsp;Do the
+          neighbors keep messy or tidy yards? &nbsp;Are the surrounding houses
+          &ldquo;cookie-cutter&rdquo; or quaint
+          and varied? Closely situated or comfortably spaced? &nbsp;Is the interior of the
+          house open and light-filled
+          or cramped and dark? &nbsp;Is the kitchen well-arranged for an ambitious home
+          chef? &nbsp;How well will my
+          furniture fit into the bedroom? &nbsp;Who knows what might be found in the
+          basement? Or attic?</span></p>
+      <p class="c15 c5"><span class="c2">Currently real estate agents and sellers attempt to fill in
+          the subjective
+          criteria with photos and videos of the property, often created by professional
+          photographers under the most
+          optimal conditions. &nbsp;While this is very helpful, we must keep in mind that
+          the seller will,
+          understandably, be putting their best foot forward. &nbsp;</span></p>
+      <p class="c15 c5"><span class="c2">Photos of the small windows, dark corners, cramped bathroom,
+          dank basements, and
+          cracked foundation will not likely be featured. &nbsp;Until now, the best way to
+          discover the downsides of a
+          new home, at the moment, is to visit the property and tour it in person.
+          &nbsp;With the Immersive Real
+          Estate Virtual Reality Platform, you can make an &ldquo;in person&rdquo; visit
+          to a property from the
+          comfort of your own home, using your favorite Virtual Reality headset.</span>
+      </p>
+      <p class="c15 c5"><span class="c11">Vision</span></p>
+      <p class="c15 c5"><span class="c30">The Immersive Real Estate VR Platform will provide the
+          prospective buyer/renter
+          who lives in a distant city the ability to fully evaluate a property from the
+          comfort of their own home.
+          &nbsp;Using the VR platform, the distant prospective buyer/renter will now be
+          afforded the same advantages
+          as local prospects. </span></p>
+      <p class="c15 c5"><span class="c11">Users and Customers</span></p>
+      <p class="c15 c5"><span class="c2">The primary users of the Immersive Real Estate VR Platform
+          are the prospective
+          buyers and renters who seek to gather information about a listed property
+          without the need to visit it in
+          person. &nbsp;The agents offering the property for rent or sale will find the VR
+          platform as a competitive
+          advantage in marketing the property to out-of-town prospects.</span></p>
+      <p class="c15 c5"><span class="c2">Other interested parties are those who are interested in
+          boosting the revenue
+          generated from the sale/rental of the house. &nbsp;These include the brokers who
+          are looking to boost their
+          agency&rsquo;s sales numbers and bring in more revenue. &nbsp;The VR platform
+          will open their markets to
+          prospective customers beyond the local market. &nbsp;</span></p>
+      <p class="c15 c5"><span class="c2">The seller knows that having the home professional staged
+          will increase their
+          likelihood of sale due to attractive visuals. &nbsp;With the VR platform, the
+          visuals are super-charged into
+          a genuine semblance of walking through the home in person. </span></p>
+      <p class="c15 c5"><span class="c2">The VR platform is also of interest to the individuals who
+          administer the real
+          estate Multiple Listing Service (MLS). &nbsp;These individuals seek effective
+          ways to consolidate the
+          information necessary for buyers to review the offerings and easy ways to
+          incorporate the latest innovations
+          into the property&rsquo;s listing.</span></p>
+      <p class="c15 c5"><span class="c11">Defining Success</span></p>
+      <p class="c15 c5"><span class="c2">The most compelling measure of success for the VR platform
+          will be the
+          property&rsquo;s decrease in time-on-the-market attributable to the immersive
+          experience. We expect
+          properties that take advantage of the VR platform to sell more quickly compared
+          to similar properties that
+          do not.</span></p>
+      <p class="c5 c15"><span class="c2">Other metrics that will give insight into the advantages of
+          the VR platform
+          include the following:</span></p>
+      <p class="c15 c5 c17"><span class="c0">Engagement </span><span class="c2">- do prospective
+          buyers/renters spend more
+          time reviewing and evaluating online real estate listings that include a VR tour
+          than those that do not?
+        </span></p>
+      <p class="c15 c5 c17"><span class="c0">Market Reach</span><span class="c2">&nbsp;- does the VR
+          property attract
+          buyers/renters from broader and more-distant locations than those that
+          don&rsquo;t include this
+          amenity?</span></p>
+      <p class="c15 c5 c17"><span class="c0">Sales Price</span><span class="c2">&nbsp;- do properties
+          with a VR immersive
+          experience return higher sales values than similar properties that do not,
+          perhaps because the prospective
+          buyer/renter can more easily see themselves living there?</span></p>
+      <p class="c15 c5 c17"><span class="c0">User Experience</span><span class="c30">&nbsp;- does the
+          buyer find the VR
+          platform easy to use and compatible with their personal headsets. &nbsp;Is the
+          virtual imagery smooth and
+          seamless (low latency)? Is it easy to access and download the immersive content?
+          &nbsp;Can the user easily
+          add their own layers for personalization, such as furniture and art.
+          &nbsp;</span></p>
+      <p class="c15 c5 c23"><span class="c2"></span></p>
+      <p class="c15 c5"><span class="c11">Scope and Constraints</span></p>
+      <p class="c15 c5"><span class="c2">To be successful, the Immersive Real Estate VR platform will
+          include the
+          following elements, features, and capabilities:</span></p>
+      <ol class="c24 lst-kix_l5atgmpoac3w-0 start" start="1">
+        <li class="c5 c28 c17 c45 li-bullet-0"><span class="c2">Real Estate agents and home
+            staging professionals will
+            be able to record a virtual tour of the property and upload the content
+            to common services such as
+            MetaQuest store and SteamVR, a headset agnostic content hosting
+            platform</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c2">Buyers/Renters will be able to create
+            personalization layers by
+            scanning objects such as furniture in their current homes and be able to
+            incorporate that layer into
+            their experience. Sellers will be able to incorporate layers that flesh
+            out properties that do not
+            currently have furniture</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c2">Buyers/Renters will be able to give
+            ratings to the individual
+            rooms and entire properties that they visit virtually so they may more
+            easily decide which property they
+            prefer</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c2">The VR platform will integrate with the
+            Multiple Listing Service
+            (MLS) to improve the ability of prospective buyers to engage with the
+            virtual content</span></li>
+        <li class="c45 c5 c28 c17 li-bullet-0"><span class="c2">Metrics will be captured that
+            support the determination
+            of the benefits of using the VR and identify areas where additional
+            tweaks or improvements can be
+            made</span></li>
+      </ol>
+      <p class="c35 c5"><span class="c4 c30">&nbsp;</span></p>
+      <p class="c35 c5"><span class="c4 c30">&nbsp;</span></p>
+      <p class="c35 c5"><span class="c4 c30">&nbsp;</span></p>
+      <hr>
+      <p class="c19 c5 c23"><span class="c4 c30"></span></p>
+    </div>
+
+    <!-- SECTION USE CASES -->
+    <div id="use-cases" class="page">
+      <h1 class="c10 c5" id="h.oidt6vszyav9"><span class="c8">2. Use Cases</span></h1>
+      <p class="c15 c5"><span class="c2">The following use cases elaborate upon how the Real Estate VR platform will be
+          used by the various stakeholders who may benefit from it. &nbsp;These stakeholders include the individual
+          interested in purchasing the property, the individual offering the property for sale, the real estate agent
+          who is seeking to attract qualified buyers, and the technical managers who are charged with creating and
+          keeping the virtual imagery up to date.</span></p>
+      <h2 class="c34 c5" id="h.uq0gcdufay9"><span>Use Case 1</span><span class="c21 c11">: Buyer Solo Tour</span></h2>
+      <p class="c15 c5"><span class="c2">As an individual buyer searching for a property to purchase or rent in a
+          distant
+          city, I search on Zillow or my favorite real estate search website. I identify a property at the right price
+          point and location that meets my preferences. Instead of taking time off from work and traveling (at some
+          expense) to the distant city to visit the property in real life, &nbsp;I click on that property description,
+          where I am offered a link to the Meta store to download the Virtual Tour of the property to my MetaQuest
+          headset.</span></p>
+      <p class="c15 c5"><span class="c2">I put on my VR headset and find myself at the street-level view of the
+          property.
+          The VR app offers me options for the time of day of my tour. &nbsp;I can choose from dawn, morning,
+          afternoon, evening, and night because the lighting of the property is important to my safety and preferred
+          ambience of my living space. I walk up to the front door and observe the parking lot, landscaping,
+          ramps/accessibility, and neighboring properties along the way. &nbsp;Upon opening the front door, I begin my
+          virtual tour of the inside of the property. &nbsp;</span></p>
+      <p class="c15 c5"><span class="c2">I walk into the kitchen and stand at the sink. From there I can turn around and
+          observe whether or not the fridge, stove, and sink are arranged in a manner practical for cooking. I can
+          also see that the stove is a Viking Range, which is a huge plus! &nbsp;When I am ready to exit the kitchen
+          the VR Headset offers me an opportunity to rate the kitchen on a 5-star scale. &nbsp;This helps me keep
+          track of the plusses and minuses of the property so I can compare it to other properties that I have
+          visited.</span><span
+          style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 361.50px; height: 192.86px; float: right;"><img
+            alt="" src="images/image2.png"
+            style="width: 361.50px; height: 192.86px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span></p>
+      <p class="c15 c5"><span class="c2">I walk into the main bedroom and adjust the lighting to be night-time by using
+          the VR controller. I notice that the street light shines rather brightly into the bedroom window. &nbsp;I
+          also look inside the closet and notice that it seems on the small side. &nbsp;I&rsquo;m curious how well my
+          antique bureau will fit into the space, so I use the VR controller to apply my personal
+          &ldquo;furniture&rdquo; layer to the experience. &nbsp;What I notice is that the bureau just barely fits,
+          but it also blocks part of the closet. &nbsp;My current rug, which is part of my furniture layer, fits
+          nicely in the space. &nbsp;I give the main bedroom a 3-star rating. &nbsp; </span></p>
+      <p class="c15 c5"><span class="c2">In the living room, I add my &ldquo;pets&rdquo; layer so I can get a homey feel
+          about the property with my cat and dog roaming about. &nbsp;I&rsquo;m able to arrange the furniture in
+          different configurations to make the best use of the space. With the lighting set to &ldquo;morning&rdquo; I
+          can see that my house plants will not do well in this room, but in the main bedroom, the morning light is
+          more suitable. I give the living room a 4-star rating.</span><span
+          style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 118.00px; height: 126.19px;float: right;"><img
+            alt="" src="images/image12.jpg"
+            style="width: 118.00px; height: 126.19px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span>
+            <span style="overflow: hidden;display: inline-block;margin: 12px;margin-left: 0;border: 0.00px solid #000000;transform: rotate(0.00rad) translateZ(0px);-webkit-transform: rotate(0.00rad) translateZ(0px);width: 321.50px;height: 184.12px;float: left;"><img alt="" src="images/image3.png" style="width: 321.50px;height: 184.12px;margin-left: 0.00px;margin-top: 0.00px;transform: rotate(0.00rad) translateZ(0px);-webkit-transform: rotate(0.00rad) translateZ(0px);" title=""></span></p>
+      <p class="c15 c5"><span class="c2">At the end of my visit, my room ratings are consolidated into an overall rating
+          for the property. Also, if I rated the property at least 3 stars, I was asked if I wanted to be put in touch
+          with the real estate agent.</span></p>
+      <p class="c15 c5"><span class="c2">The following day a recording of my virtual tour is posted to my portal so that
+          I
+          may compare this property with others that others that I have toured. The final action is for a recording of
+          my tour to be posted to my personal web-page for future reference.</span></p>
+      <p class="c15 c5"><span class="c0">Actor:</span><span class="c2">&nbsp; Buyer or Renter interested in touring the
+          property listed for sale or rent</span></p>
+      <p class="c15 c5"><span class="c0">Goals: </span><span class="c2">&nbsp;</span></p>
+      <ol class="c24 lst-kix_x1ybmauvsya9-0 start" start="1">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to virtually walk through a property listed for
+            rent or sale on a real estate website</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to virtually walk around the outside of the
+            property</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to adjust the time of day to evaluate natural
+            lighting in morning, day, evening, and night </span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to rate the rooms of the property to develop an
+            overall rating of the property</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to apply my virtual furniture to the
+            property</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to apply my virtual pets to the property</span>
+        </li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to be connected directly with the real estate
+            agent that has listed the property</span></li>
+      </ol>
+      <h2 class="c34 c5" id="h.frkgqcj6ldk2"><span class="c21 c11">Use Case 2: Agent-Buyer Co-Tour</span></h2>
+      <p class="c15 c5"><span class="c2">As a prospective renter or buyer of a given property, I would like to virtually
+          tour the property again, just like in the Buyer Solo Tour, except that this time I would like to perform all
+          the same action with the real estate agent present with me. At my option, my ratings of each room will be
+          made available to the real estate agent to see. In this co-tour, I will be able to ask questions of the real
+          estate agent, express my concerns, and identify areas where I&rsquo;m dissatisfied with the property. The
+          agent will accompany me on my tour and answer the questions as I raise them in real time. (synchronous voice
+          communication). Either I or the agent will be able to lead the tour. &nbsp;He/She may want to point out some
+          interesting features that I missed on my initial virtual visit. &nbsp;</span></p>
+      <p class="c15 c5"><span class="c0">Actors:</span><span class="c2">&nbsp; Buyer/Renter and Real Estate Agent</span>
+      </p>
+      <p class="c15 c5"><span class="c22 c0">Goals: </span></p>
+      <ol class="c24 lst-kix_ceo6xf71hrb0-0 start" start="1">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to virtually walk through a property listed for
+            rent or sale with the real estate agent accompanying me on the tour</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to communicate in real time with the real estate
+            agent </span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability for either me or the agent to lead the
+            tour</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability for the real estate agent to see my room-ratings
+            and overall rating of the property</span></li>
+      </ol>
+      <h2 class="c34 c5" id="h.op52mkczgm8h"><span>Use Case 3: Agent-Seller Co-Tour</span></h2>
+      <p class="c15 c5"><span class="c2">As a real estate agent, I want to be sure that the property shows its maximum
+          potential to prospective renter or buyers taking virtual tours. &nbsp;To accomplish this, I will walk
+          through the property virtually with the owner in a tour much like described in Use Case 2 (Buyer-Agent
+          Co-Tour), except that I will be touring along with the seller instead of the buyer. &nbsp;In this
+          walk-through I will suggest to the seller that if they replace their existing kitchen counter tops how much
+          more income the property will generate. I will do this by applying a &ldquo;kitchen update&rdquo; layer so
+          they can see the value of making much-needed improvements. &nbsp;</span><span
+          style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 166.50px; height: 136.38px; float: right; margin: 12px; margin-right: 0;"><img
+            alt="" src="images/image10.png"
+            style="width: 166.50px; height: 136.38px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span></p>
+      <p class="c15 c5"><span class="c2">Instead of hiring a staging company to stage furniture, lighting, wall
+          hangings,
+          plants, etc., to make the property look more homey, I will offer the seller several choices of virtual
+          staging options. These will be a set of decorative layers to be added to the experience such as
+          &ldquo;cottage core,&rdquo; &ldquo;modern elegance,&rdquo; &ldquo;old lace,&rdquo; &ldquo;western
+          ranch,&rdquo; etc. We will look at them together to help us decide which decorative layer to present to the
+          prospective buyer/renter.</span></p>
+      <p class="c15 c5"><span class="c2">The VR application will allow us to make a check-list of things for myself and
+          the seller to do before we publish the listing.</span></p>
+      <p class="c15 c5"><span class="c2">After several buyer/renter walkthroughs have occurred, the VR will compile the
+          reviews and organize them by room so that the seller and I can evaluate the ratings on say, the bathroom,
+          and determine if it would make sense to do additional adjustments/upgrades to the vanity/lighting/mirror,
+          for example. &nbsp;We will also evaluate, based on prospective buyer ratings whether the rent/sales price
+          needs to be adjusted as well. &nbsp;</span></p>
+      <p class="c15 c5"><span class="c0">Actors:</span><span class="c2">&nbsp; Real Estate Agent and Seller</span></p>
+      <p class="c15 c5"><span class="c22 c0">Goals: </span></p>
+      <ol class="c24 lst-kix_n71o8s7f7jx2-0 start" start="1">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to virtually walk through a property listed for
+            rent or sale with the seller accompanying me (the real estate agent) on the tour</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to communicate in real time with the seller
+          </span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability for either me or the seller to lead the
+            tour</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability for me to apply layers that address areas for
+            improvement for the seller to make</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to apply &ldquo;decorative&rdquo; layers for
+            staging the property virtually</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to share room-rating information from the
+            prospective buyers/renters</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to make a check-list of action time for me and
+            the seller to complete before we list the property</span></li>
+      </ol>
+      <h2 class="c34 c5" id="h.f76zcct8yoov"><span class="c21 c11">Use Case 4: Synchronize with Multiple Listing Service
+          (MLS)</span></h2>
+      <p class="c15 c5"><span class="c2">As the manager of the Local Real Estate Association in my town, I want the
+          properties in my area to be listed with the latest and best technology to aid bringing buyers and sellers
+          together. &nbsp;I expect the Immersive Real Estate VR Platform to be a game-changer, especially in
+          attracting out-of-town renters and buyers to the area and encouraging them to close quickly on a new home.
+          &nbsp;I will login into my local Multiple Listing Service (MLS) and lookup a property for sale or rent.
+          &nbsp;The profile of that property will have a link to the Immersive Real Estate VR tour for that property
+          and will display the cumulative star-rating of all the prospective buyers/renters that have shared their
+          ratings with their real estate agent.</span></p>
+      <p class="c15 c5"><span class="c2">As updates or layers are applied to the default virtual tour, the link will
+          retrieve the most recent version of the tour and the most current buyer/renter ratings.</span></p>
+      <p class="c15 c5"><span
+          style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 100%; height: 313.33px;"><img
+            alt="" src="images/image1.png"
+            style="width: 100%; height: 313.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); object-fit: contain;"
+            title=""></span></p>
+      <p class="c15 c5"><span class="c30">&nbsp;</span><span class="c0">Actors:</span><span class="c2">&nbsp; Local Real
+          Estate Association and Multiple Listing Service (MLS)</span></p>
+      <p class="c15 c5"><span class="c22 c0">Goals: </span></p>
+      <ol class="c24 lst-kix_l95re6ozjkhq-0 start" start="1">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to link the immersive VR tour to the
+            property&rsquo;s listing on the MLS service</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to apply updates to the tour without having to
+            change the link</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to display the cumulative ratings of all buyers
+            who took the Immersive VR tour</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Ability to obtain updates from the prospective buyers
+            (collectively) regarding their ratings of the property.</span></li>
+      </ol>
+      <h2 class="c5 c34" id="h.k90tmxd6ewar"><span class="c21 c11">Use Case 5: Capture Metrics and Send to MLS</span>
+      </h2>
+      <p class="c15 c5"><span class="c2">As the manager of a Local Real Estate Association, I want confirmation of the
+          value of having an Immersive VR experience as a tool for making real estate transactions, such as rentals
+          and sales. Of interest in this pursuit would be metrics on the number of downloads of the Immersive VR, the
+          geographical spread of the downloads, the price range of the properties that had Immersive VR downloads, and
+          whether or not there is a positive correlation between the number of virtual tours a property receives and
+          the number of days on the market and/or the selling price. Knowing these statistics will help me fine-tune
+          our Immersive Virtual Reality product to better serve renters/buyers and sellers. </span></p>
+      <p class="c15 c5"><span class="c0">Actors:</span><span class="c2">&nbsp;Immersive VR Platform and MLS</span></p>
+      <p class="c15 c5"><span class="c0 c22">&nbsp;Goals:</span></p>
+      <ol class="c24 lst-kix_jm1hjvariv0r-0 start" start="1">
+        <li class="c15 c5 c17 c28 li-bullet-0"><span class="c2">Metrics on download counts to be sent from the VR
+            platforms to the MLS</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Metrics on renter/buyer property ratings to be sent from
+            the VR Platforms to the MLS</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Metrics on characteristics of the renter/buyer (age
+            range, income range, etc.) to be sent from the VR Platforms to the MLS</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Build business intelligence reports on the combined
+            metrics from the VR Platforms and the MLS</span></li>
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c30">Assess value of the use of Immersive VR in real estate
+            sales</span></li>
+      </ol>
+      <p class="c35 c5"><span class="c4 c30">&nbsp;</span></p>
+      <p class="c35 c5"><span class="c4 c30">&nbsp;</span></p>
+      <p class="c35 c5"><span class="c4 c30">&nbsp;</span></p>
+      <hr>
+      <p class="c19 c5 c23"><span class="c4 c30"></span></p>
+      <p class="c35 c5 c23"><span class="c39 c0 c50"></span></p>
+      <p class="c35 c5 c23"><span class="c39 c0 c50"></span></p>
+      <p class="c35 c5"><span class="c39 c0 c50">&nbsp;</span></p>
+    </div>
+
+    <!-- SECTION REQUIREMENTS -->
+    <div id="requirements" class="page">
+      <h1 class="c10 c5" id="h.a670n4lewgkf"><span class="c8">3. Requirements</span></h1>
+      <h2 class="c13 c5" id="h.311igwt7eipa"><span>Functional Requirements</span></h2>
+      <p class="c18 c5"><span class="c0">FR-1:</span><span class="c2">&nbsp;The system must process photo scans, LiDAR
+          scans, or floor plans to generate a 3D environment.</span></p>
+      <p class="c18 c5"><span class="c0">FR-2:</span><span class="c2">&nbsp;The system must have clients to view the
+          environments in virtual reality headsets, mobile devices, and web browsers.</span></p>
+      <p class="c18 c5"><span class="c0">FR-3:</span><span class="c2">&nbsp;The system must allow for other clients to
+          connect to the same session to explore the environment together.</span></p>
+      <p class="c18 c5"><span class="c0">FR-4:</span><span class="c2">&nbsp;The system must handle voice communication,
+          so
+          that connected users can communicate with each other.</span></p>
+      <p class="c18 c5"><span class="c0">FR-5:</span><span class="c2">&nbsp;The system must provide 3D annotation
+          tools.</span></p>
+      <p class="c18 c5"><span class="c0">FR-6:</span><span class="c2">&nbsp;The 3D annotation tools must be synchronized
+          across the network, so that other connected clients can see drawings.</span></p>
+      <p class="c18 c5"><span class="c0">FR-7:</span><span class="c2">&nbsp;The system must allow for finishes, layouts,
+          and furniture packs to be customized.</span></p>
+      <p class="c18 c5"><span class="c0">FR-8:</span><span class="c2">&nbsp;The system must support teleport and smooth
+          locomotion methods for VR users.</span></p>
+      <p class="c18 c5"><span class="c0">FR-9:</span><span class="c2">&nbsp;The system must show a map of the
+          environment
+          to quickly identify where the user is.</span></p>
+      <p class="c18 c5"><span class="c0">FR-10:</span><span class="c2">&nbsp;The system must enable control of a
+          day/night
+          cycle to see the environment in a variety of lighting conditions.</span></p>
+      <h2 class="c13 c5" id="h.hrkaw0kkb43n"><span>Non-Functional Requirements</span></h2>
+      <p class="c18 c5"><span class="c0">NFR-1: </span><span class="c2">The system shall never drop to a framerate below
+          80 FPS in VR experiences.</span></p>
+      <p class="c5 c18"><span class="c0">NFR-2:</span><span class="c2">&nbsp;The system shall be hosted on a Linux web
+          server.</span></p>
+      <p class="c18 c5"><span class="c0">NFR-3:</span><span class="c2">&nbsp;The system shall make connections to other
+          clients take less than 30 seconds.</span></p>
+      <p class="c18 c5"><span class="c0">NFR-4:</span><span class="c2">&nbsp;The system shall be cross-platform, working
+          with no caveats on Meta and SteamVR-enabled headsets.</span></p>
+      <p class="c18 c5"><span class="c0">NFR-5:</span><span class="c2">&nbsp;The system shall encrypt stored property
+          data.</span></p>
+      <p class="c18 c5"><span class="c0">NFR-6:</span><span class="c2">&nbsp;The system shall support gyroscopic
+          controls
+          on mobile devices, and must provide a fallback for devices that lack a gyroscope.</span></p>
+      <p class="c18 c5"><span class="c0">NFR-7:</span><span class="c2">&nbsp;The system shall be scalable to account for
+          a
+          large number of concurrent users.</span></p>
+      <p class="c18 c5"><span class="c0">NFR-8:</span><span class="c2">&nbsp;The system shall be quick to update to
+          minimize downtime.</span></p>
+      <p class="c18 c5"><span class="c0">NFR-9:</span><span class="c2">&nbsp;The system shall store user passwords as
+          one-way hashes</span></p>
+      <p class="c18 c5"><span class="c0">NFR-10:</span><span class="c2">&nbsp;The system shall be functional on Google
+          Chrome and Firefox browsers.</span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <p class="c35 c5 c23"><span class="c47 c30 c9"></span></p>
+      <p class="c35 c5"><span class="c47 c30 c9">&nbsp;</span></p>
+      <p class="c35 c5"><span class="c30 c9 c47">&nbsp;</span></p>
+      <hr>
+      <p class="c19 c5 c23"><span class="c4 c30"></span></p>
+    </div>
+
+    <!-- SECTION HIGH-LEVEL DESIGN -->
+    <div id="high-level-design" class="page">
+      <h1 class="c10 c5" id="h.29yaz2xy7wo"><span class="c8">4. High-Level Design</span></h1>
+      <h2 class="c5 c49" id="h.b1vtt7l6vg9o"><span class="c21 c11">Overview</span></h2>
+      <p class="c1 c5"><span class="c2">At the highest level, this application will consist of 4 parts: input,
+          controller,
+          storage, and output. Each part represents a major processing stage of the system. Each module in the system
+          will be under one of four parts. </span></p>
+      <h3 class="c31 c5" id="h.zflw4hx586le"><span
+          style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 816.50px; height: 403.70px;"><img
+            alt="" src="images/image16.png"
+            style="width: 816.50px; height: 403.70px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span></h3>
+      <h3 class="c5 c31" id="h.8ao7ace3l8pt"><span class="c42">Input</span></h3>
+      <p class="c1 c5"><span class="c2">There are several types of inputs for the interactive real estate VR
+          platform.</span></p>
+      <ul class="c24 lst-kix_p53968xp8s8u-0 start">
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c0">Room scans</span><span class="c2">: Captured via LiDAR,
+            3D cameras, or other scanning tools. These provide spatial data and geometry for properties.</span></li>
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c0">User Furniture</span><span class="c2">: Scans of
+            furniture or imported 3D assets that users can place into rooms for staging purposes. </span></li>
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c0">Listings</span><span class="c30">: Data imported from MLS
+            feeds or uploaded by users. Contains property metadata, photos, and descriptions. </span></li>
+      </ul>
+      <h3 class="c31 c5" id="h.tpfblmnsb9my"><span class="c42">Controller</span></h3>
+      <p class="c1 c5"><span class="c2">This holds the system&rsquo;s core functionality.</span></p>
+      <p class="c1 c5"><span class="c2">Adjusts </span></p>
+      <ul class="c24 lst-kix_rvpcdg2b1vzc-0 start">
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c2">Converts room scans into viewable, traversable 3D
+            maps.</span></li>
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c2">Transforms furniture scans into standardized, placeable
+            3D assets.</span></li>
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c2">Manages single and multi user sessions</span></li>
+      </ul>
+      <ul class="c24 lst-kix_rvpcdg2b1vzc-1 start">
+        <li class="c1 c5 c20 li-bullet-0"><span class="c2">Environment modification logic (placing furniture)</span>
+        </li>
+        <li class="c1 c5 c20 li-bullet-0"><span class="c2">Voice chat</span></li>
+      </ul>
+      <h3 class="c31 c5" id="h.l0cxzt6w6z24"><span class="c42">Storage</span></h3>
+      <p class="c1 c5"><span class="c2">The storage layer securely holds both raw and processed data. </span></p>
+      <ul class="c24 lst-kix_6l4cchmduo84-0 start">
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c2">Stores original input data (scans, listings,
+            furniture)</span></li>
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c2">Retains transformed data (3D maps, meshes and
+            textures)</span></li>
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c2">Manages user data and session metadata</span></li>
+      </ul>
+      <h3 class="c31 c5" id="h.wntmem8fjxf8"><span class="c42">Output</span></h3>
+      <p class="c1 c5"><span class="c2">This is the final stage of the system and includes all user-facing components.
+        </span></p>
+      <ul class="c24 lst-kix_hlxd7prycp4j-0 start">
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c2">Handles rendering of environments for display</span></li>
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c2">User interfaces for property browsing, staging, and
+            communication</span></li>
+      </ul>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <hr>
+      <p class="c19 c5 c23"><span class="c4 c30"></span></p>
+    </div>
+
+    <!-- SECTION MODULES -->
+    <div id="modules" class="page">
+      <h1 class="c10 c5" id="h.gwigv310ghxx"><span class="c8">5. Modules</span></h1>
+      <p class="c15 c5"><span class="c2">The immersive virtual reality experience for real estate can be broken down
+          into
+          six distinct modules. Each module performs a specific function that is described in this section. &nbsp;The
+          modules are as follows:</span></p>
+      <p class="c1 c5 c23 c17"><span class="c2"></span></p>
+      <p class="c1 c5 c17"><span class="c2">Module 1 - Environment Builder</span></p>
+      <p class="c1 c5 c17"><span class="c2">Module 2 - Rendering and Display</span></p>
+      <p class="c1 c5 c17"><span class="c2">Module 3 - Collaboration and Communication</span></p>
+      <p class="c1 c5 c17"><span class="c2">Module 4 - Customization and Staging</span></p>
+      <p class="c1 c5 c17"><span class="c2">Module 5 - Data and Analytics</span></p>
+      <p class="c1 c5 c17"><span class="c2">Module 6 - Security and Storage</span></p>
+      <p class="c1 c5 c23"><span class="c2"></span></p>
+      <p class="c1 c5"><span class="c2">Each module contains one or more design elements as described in the following
+          sections. The design elements are as follows:</span></p>
+      <ul class="c24 lst-kix_502ui0v9xsci-1 start">
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-1: Scene Construction - merges different input types into a
+            single 3D model</span></li>
+        <li class="c5 c12 li-bullet-0"><span class="c2">DE-2: Lighting Adjustment - simulates time-of-day changes
+          </span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-3: Adaptive Rendering - adjusts performance per device</span>
+        </li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-4: Cross-Platform Framework - integrates with Meta, SteamVR,
+            and mobile devices</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-5: Session Sync - keeps multiple users aligned in the same
+            environment</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-6: Voice Channel Integration - handles low latency voice data
+            and reconnection</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-7: Staging Library - stores furniture and finish sets</span>
+        </li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-8: User-applied decorative or functional layers</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-9: MLS Connector - automates data sync and updates</span>
+        </li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-10: Metrics Collector - compiles and transmits usage
+            reports</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-11: Authentication System - manages login, roles, and
+            invites</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-12: Scalable Storage - stores 3D assets and backups
+            securely</span></li>
+      </ul>
+      <h2 class="c34 c5" id="h.wseg41rhcehv"><span class="c21 c11">Module M1 &nbsp;Environmental Builder</span></h2>
+      <p class="c15 c5"><span
+          style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 340.00px;"><img
+            alt="" src="images/image6.png"
+            style="width: 624.00px; height: 340.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span></p>
+      <p class="c15 c5"><span class="c0">Purpose</span><span class="c2">: Converts raw property inputs into immersive 3D
+          spaces.</span></p>
+      <p class="c15 c5"><span class="c0">Description:</span><span class="c2">&nbsp; The Environmental Builder module
+          creates the immersive experience by ingesting content such as photographs, floor plan designs, and
+          3-dimensional scans created using LiDAR. LiDAR uses laser pulses to calculate distances and create detailed
+          3-dimensional models of a room, house, or apartment. </span></p>
+      <ul class="c24 lst-kix_502ui0v9xsci-0 start">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Responsibilities:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-1 start">
+        <li class="c12 c5 li-bullet-0"><span class="c2">Process photo scans, LiDAR scans, or floor plans to generate 3D
+            environments (FR-1)</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">Handles model alignment, lightning and textures.</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-0">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Key Design Elements:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-1 start">
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-1: Scene Construction- merges different input types into a
+            single 3D model.</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c30">DE-2: Lighting Adjustment- simulates time-of-day changes
+            (FR-10).</span></li>
+      </ul>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <h2 class="c34 c5" id="h.pn9usqvrkl1s"><span class="c21 c11">Module M2 Rendering &amp; Display</span></h2>
+      <p class="c15 c5"><span
+          style="overflow: hidden; display: inline-block; margin: -0.00px 0.00px; border: 2.67px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 284.00px;"><img
+            alt="" src="images/image5.png"
+            style="width: 624.00px; height: 284.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span><span class="c2">&nbsp;</span></p>
+      <p class="c15 c5"><span class="c0">Purpose</span><span class="c2">: Renders the 3D environments across all
+          supported
+          devices.</span></p>
+      <p class="c15 c5"><span class="c0">Description:</span><span class="c2">&nbsp; After the Environmental Builder has
+          processed the imagery, the Rendering and Display module generates the immersive content so that it will
+          render on all supported Virtual Reality headsets, such as MetaQuest/Oculus, Sony PlayStation VR, etc. The
+          Rendering and Display module ensures high usability and low latency.</span></p>
+      <ul class="c24 lst-kix_502ui0v9xsci-0">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Responsibilities:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-1 start">
+        <li class="c12 c5 li-bullet-0"><span class="c2">Display property tours on VR headsets, mobile devices, and web
+            browsers (FR-2, NFR-4, NFR-10).</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">Maintains smooth performance (&gt;=80 FPS) for comfort
+            (NFR-1).</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-0">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Key Design Elements:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-1 start">
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-3: Adaptive Rendering- adjusts performance per device.</span>
+        </li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-4: Cross-Platform Framework- integrates with Meta, SteamVR,
+            and mobile devices.</span></li>
+      </ul>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <h2 class="c34 c5" id="h.9gkn0fb3gukc"><span class="c21 c11">Module M3 Collaboration &amp; Communication</span>
+      </h2>
+      <p class="c15 c5"><span
+          style="overflow: hidden; display: inline-block; margin: -0.00px 0.00px; border: 2.67px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 313.33px;"><img
+            alt="" src="images/image4.png"
+            style="width: 624.00px; height: 313.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span></p>
+      <p class="c15 c5"><span
+          style="overflow: hidden; display: inline-block; margin: -0.00px 0.00px; border: 2.67px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 396.00px;"><img
+            alt="" src="images/image14.png"
+            style="width: 624.00px; height: 396.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span></p>
+      <p class="c15 c5"><span class="c0">Purpose:</span><span class="c2">&nbsp;Enables real-time shared tours between
+          buyers, agents, and sellers.</span></p>
+      <p class="c15 c5"><span class="c0">Description:</span><span class="c2">&nbsp; The Collaboration and Communications
+          module brings together multiple users into the same immersive experience. Both the prospective buyer and the
+          real estate agent can simultaneously join the virtual reality tour and communicate with each other during
+          the session. &nbsp;The agent may want to point out nice features of the property, and the buyer may have
+          specific questions about the age of the appliances or repairs that may need to be made.</span></p>
+      <ul class="c24 lst-kix_502ui0v9xsci-0">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Responsibilities:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-1 start">
+        <li class="c12 c5 li-bullet-0"><span class="c2">Supports multi-user sessions (FR-3) with synchronized movement,
+            voice chat, and 3D annotations (FR-4, FR-5, FR-6).</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-0">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Key Design Elements:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-1 start">
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-5: Session Sync- keeps multiple users aligned in the same
+            environment.</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-6: Voice Channel Integration- handles low latency voice data
+            and reconnection.</span></li>
+      </ul>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <h2 class="c34 c5" id="h.muwhmwdm0uns"><span class="c21 c11">Module M4 Customization &amp; Staging</span></h2>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <p class="c15 c5"><span
+          style="overflow: hidden; display: inline-block; margin: -0.00px 0.00px; border: 2.67px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 565.50px; height: 464.91px;"><img
+            alt="" src="images/image11.png"
+            style="width: 565.50px; height: 464.91px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span></p>
+      <p class="c15 c5"><span
+          style="overflow: hidden; display: inline-block; margin: -0.00px 0.00px; border: 2.67px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 337.33px;"><img
+            alt="" src="images/image9.png"
+            style="width: 624.00px; height: 337.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span></p>
+      <p class="c15 c5"><span class="c0">Purpose:</span><span class="c2">&nbsp;Allows users to modify and personalize
+          the
+          environment.</span></p>
+      <p class="c15 c5"><span class="c0">Description:</span><span class="c2">&nbsp;The Customization and Staging module
+          enables the seller to stage the property with their choice of virtual furniture, wall paper, plants, and
+          artwork. This module also allows the buyer to, instead, layer in their own furniture to see how well it fits
+          in the floor plan. &nbsp;The user may preview their changes and then save them for rendering. </span></p>
+      <ul class="c24 lst-kix_502ui0v9xsci-0">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Responsibilities:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-1 start">
+        <li class="c12 c5 li-bullet-0"><span class="c2">Lets buyers or agents apply furniture packs, finishes, and
+            layouts (FR-7).</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">Includes decorative &ldquo;themes&rdquo; for sellers, such as
+            Modern, Cottage Core, or Western Ranch (Use Case 3).</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-0">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Key Design Elements:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-1 start">
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-7: Staging Library-stores furniture and finish sets..</span>
+        </li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-8: Manages user-applied decorative or functional
+            layers.</span></li>
+      </ul>
+      <h2 class="c34 c5" id="h.wvnbe7w4m25m"><span class="c21 c11">Module M5 Data &amp; Analytics</span></h2>
+      <p class="c15 c5"><span
+          style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 2.67px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 240.00px;"><img
+            alt="" src="images/image8.png"
+            style="width: 624.00px; height: 240.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span></p>
+      <p class="c15 c5 c23"><span class="c0 c4"></span></p>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <p class="c15 c5"><span
+          style="overflow: hidden; display: inline-block; margin: -0.00px 0.00px; border: 2.67px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 353.33px;"><img
+            alt="" src="images/image13.png"
+            style="width: 624.00px; height: 353.33px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span></p>
+      <p class="c15 c5"><span class="c0">Purpose</span><span class="c2">: Syncs the system with the Multiple Listing
+          Services (MLS) and tracks engagement metrics.</span></p>
+      <p class="c15 c5"><span class="c0">Description:</span><span class="c2">&nbsp;The Data and Analytics module
+          exchanges
+          data with the Multiple Listing Service (MLS) to provide MLS with statistics regarding the number of virtual
+          tours that have been taken, the duration of the tours, whether solo tour or accompanied tour. &nbsp;It also
+          supplies buyer ratings on the property to the MLS so the seller can gain insight into the high-points and
+          low-points of the features of the property. </span></p>
+      <ul class="c24 lst-kix_rkmldjacgljm-0 start">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Responsibilities:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_rkmldjacgljm-1 start">
+        <li class="c12 c5 li-bullet-0"><span class="c2">Maintains links between properties and VR tours (Use Case 4) and
+            ensures they stay updated (FR-8, FR-9).</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">Collects and sends download and rating statistics to the MLS
+            (Use Case 5).</span></li>
+      </ul>
+      <ul class="c24 lst-kix_rkmldjacgljm-0">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Key Design Elements:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_rkmldjacgljm-1 start">
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-9: MLS Connector- automates data sync and updates.</span>
+        </li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-10: Metrics Collector- compiles and transmits usage
+            reports.</span></li>
+      </ul>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <h2 class="c34 c5" id="h.ub5jwmji8sca"><span class="c21 c11">Module M6 Security &amp; Storage</span></h2>
+      <p class="c15 c5"><span
+          style="overflow: hidden; display: inline-block; margin: -0.00px 0.00px; border: 2.67px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 554.50px; height: 311.85px;"><img
+            alt="" src="images/image15.png"
+            style="width: 554.50px; height: 311.85px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span></p>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <p class="c15 c5"><span
+          style="overflow: hidden; display: inline-block; margin: -0.00px 0.00px; border: 2.67px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 360.00px;"><img
+            alt="" src="images/image7.png"
+            style="width: 624.00px; height: 360.00px; margin-left: 0.00px; margin-top: 0.00px; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px);"
+            title=""></span></p>
+      <p class="c15 c5 c23"><span class="c4 c0"></span></p>
+      <p class="c15 c5"><span class="c0">Purpose:</span><span class="c2">&nbsp;Manages secure access, storage, and
+          scalability.</span></p>
+      <p class="c15 c5"><span class="c0">Description:</span><span class="c2">&nbsp;The Security and Storage module
+          ensures
+          that the digital assets of the immersive experience are protected from unauthorized access. This is
+          especially important since floor plans and window placements may invite bad actors to attempt to break into
+          the house.</span></p>
+      <ul class="c24 lst-kix_502ui0v9xsci-0">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Responsibilities:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-1 start">
+        <li class="c12 c5 li-bullet-0"><span class="c2">Encrypts stored data (NFR-5), hashes passwords (NFR-9), and
+            controls access for different users (buyers, agents, MLS managers).</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">Scales storage and updates without downtime (NFR-7,
+            NFR-8).</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-0">
+        <li class="c15 c5 c28 c17 li-bullet-0"><span class="c2">Key Design Elements:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_502ui0v9xsci-1 start">
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-11: Authentication System- manages login, roles, and
+            invites.</span></li>
+        <li class="c12 c5 li-bullet-0"><span class="c2">DE-12: Scalable Storage- stores 3D assets and backups
+            securely.</span></li>
+      </ul>
+      <p class="c35 c5"><span class="c47 c30 c9">&nbsp;</span></p>
+      <p class="c5 c35"><span class="c47 c30 c9">&nbsp;</span></p>
+      <p class="c35 c5"><span class="c47 c30 c9">&nbsp;</span></p>
+      <hr>
+      <p class="c19 c5 c23"><span class="c4 c30"></span></p>
+    </div>
+
+    <!-- SECTION TRACEABILITY MATRIX -->
+    <div id="traceability-matrix" class="page">
+      <h1 class="c10 c5" id="h.a5h8u14qfxa0"><span>6. Traceability Matrix</span></h1>
+      <p class="c19 c5 c23"><span class="c7"></span></p>
+      <p class="c1 c5"><span class="c22 c0">Legend</span></p>
+      <ul class="c24 lst-kix_nnavv0yevrwq-0 start">
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c2">Req ID: Requirement identifier (FR = Functional, NFR =
+            Non-functional)</span></li>
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c2">Source: &ldquo;UC#&rdquo; = Use Case #;
+            &ldquo;Spec&rdquo; = Section 3 requirements</span></li>
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c2">DE: Design Element(s) from Section 5</span></li>
+        <li class="c1 c5 c28 c17 li-bullet-0"><span class="c2">Module: M1&ndash;M6 from Section 5</span></li>
+      </ul>
+      <p class="c19 c5 c23"><span class="c2"></span></p>
+      <table class="c56">
+        <tr class="c3">
+          <td class="c26 c37" colspan="1" rowspan="1">
+            <p class="c19"><span class="c0 c44">Req ID</span></p>
+          </td>
+          <td class="c16 c37" colspan="1" rowspan="1">
+            <p class="c19"><span class="c0 c44">Description</span></p>
+          </td>
+          <td class="c36 c37" colspan="1" rowspan="1">
+            <p class="c19"><span class="c0 c44">Source</span></p>
+          </td>
+          <td class="c27 c37" colspan="1" rowspan="1">
+            <p class="c19"><span class="c0 c44">DE</span></p>
+          </td>
+          <td class="c32 c37" colspan="1" rowspan="1">
+            <p class="c19"><span class="c0 c44">Module(s)</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-1</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Generate 3D environments from photo scans, LiDAR, or floor plans</span>
+            </p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec FR-1</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-1 (Scene Construction)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M1 Environment Builder</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-2</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">View tours on VR headsets, mobile, and web</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec FR-2</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-3 (Adaptive Rendering), DE-4 (Cross-Platform Framework)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M2 Rendering &amp; Display</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-3</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Support multi-user co-tours</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec FR-3</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-5 (Session Sync)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M3 Collaboration &amp; Communication</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-4</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Real-time voice communication</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec FR-4</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-6 (Voice Channel Integration)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M3</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-5</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Provide 3D annotation tools</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec FR-5</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-5</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M3</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-6</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Sync annotations across clients</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec FR-6</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-5</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M3</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-7</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Customize finishes, layouts, furniture packs</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec FR-7</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-7 (Staging Library), DE-8 (User-applied Layers)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M4 Customization &amp; Staging</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-8</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Teleport &amp; smooth locomotion</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec FR-8</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-4 (runtime/platform support)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M2</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-9</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Mini-map / wayfinding</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec FR-9</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">(Implemented in M2 UI; see ADR-011 Room Graph + Mini-Map)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M2</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-10</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Day/night control during tours</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec FR-10</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-2 (Lighting Adjustment)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M1, M2</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-11 (add on)</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Room &amp; overall ratings; option to share with agent</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">UC1, UC2</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-10 (Metrics Collector) for aggregation; UI in M4</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M4, M5</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-12 (add on)</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Post tour recording to buyer portal</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">UC1</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-12 (Scalable Storage), DE-10 (capture/export)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M5, M6</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-13 (add on)</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Apply seller &ldquo;improvement&rdquo; and &ldquo;staging theme&rdquo;
+                layers</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">UC3</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-8, DE-7</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M4</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-14 (add on)</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Stable MLS link to latest tour + display cumulative ratings</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">UC4</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-9 (MLS Connector), DE-10 (Metrics Collector)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M5</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-15 (add on)</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Send metrics to MLS (downloads, ratings, geography)</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">UC5</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-10</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M5</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">FR-16 (add on)</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Agent&ndash;Seller checklist before listing</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">UC3</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">(Checklist stored via DE-12; UI in M4)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M4, M6</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">NFR-1</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">&ge; 80 FPS in VR</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec NFR-1</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-3</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M2</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">NFR-2</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Hosted on Linux web server</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec NFR-2</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">&mdash; (infra/deploy)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M6</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">NFR-3</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Co-tour join &lt; 30s</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec NFR-3</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-5, DE-6</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M3</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">NFR-4</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Cross-platform: Meta + SteamVR</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec NFR-4</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-4</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M2</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">NFR-5</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Encrypt stored property data</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec NFR-5</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-12</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M6</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">NFR-6</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Gyro support + fallback on mobile</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec NFR-6</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-4</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M2</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">NFR-7</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Scalable to many concurrent users</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec NFR-7</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-12</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M6</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">NFR-8</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Quick updates / minimal downtime</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec NFR-8</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-12 (tiering/CDN), DE-9 (event-driven refresh)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M6, M5</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">NFR-9</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">One-way password hashes</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec NFR-9</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-11 (Authentication System)</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M6</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">NFR-10</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Chrome &amp; Firefox support</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">Spec NFR-10</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-4</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M2</span></p>
+          </td>
+        </tr>
+        <tr class="c3">
+          <td class="c26" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">NFR-11 (add on)</span></p>
+          </td>
+          <td class="c16" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">PII-minimizing analytics exports to MLS</span></p>
+          </td>
+          <td class="c36" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">UC5 / ADR-008</span></p>
+          </td>
+          <td class="c27" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">DE-10</span></p>
+          </td>
+          <td class="c32" colspan="1" rowspan="1">
+            <p class="c1"><span class="c6">M5</span></p>
+          </td>
+        </tr>
+      </table>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <p class="c19 c5 c23"><span class="c7"></span></p>
+      <hr>
+      <p class="c19 c5 c23"><span class="c4 c30"></span></p>
+    </div>
+
+    <!-- SECTION ARCHITECTURE DECISION RECORD -->
+    <div id="architecture-decision-record" class="page">
+      <h1 class="c5 c10" id="h.tmvdjyidzoim"><span class="c8">7. Architecture Decision Record (ADR)</span></h1>
+      <p class="c1 c5"><span class="c2">This section outlines twelve architectural decisions that were made during the
+          creation of the design. Each decision includes a brief statement of the background and/or context of the
+          decision, the selected architecture, the alternative architectures (not selected) and the downstream
+          implications and/or consequences of the decision, whether positive or negative.</span></p>
+      <p class="c1 c5 c23"><span class="c22 c51"></span></p>
+      <h2 class="c13 c5" id="h.t7t7hwp1ebc6"><span class="c21 c11">ADR-001: Edge Rendering over Cloud Streaming</span>
+      </h2>
+      <p class="c1 c5"><span class="c30">Determine whether the imagery will be rendered on the virtual reality headset,
+          or
+          streamed to the headset from the cloud.</span><span class="c7">&nbsp;</span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <ul class="c24 lst-kix_z75iwihrbigg-0 start">
+        <li class="c14 c5 li-bullet-0"><span class="c29">Context</span><span class="c2">: VR comfort requires high,
+            stable frame rates for head motion; users join from headsets, mobile, and browsers.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Decision</span><span class="c2">: Render frames on the client
+            device (WebXR/native) with adaptive quality (LOD, texture scale, and foveation).</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Alternatives</span><span class="c2">: (A) Cloud game-streaming;
+            (B) Server-side ray-traced frames.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Consequences</span><span class="c2">:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_z75iwihrbigg-1 start">
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">+Meets comfort targets; resilient to network jitter; scales
+            by offloading work to clients.</span></li>
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">-More client optimization and device QA.</span></li>
+      </ul>
+      <p class="c1 c5 c23 c48"><span class="c7"></span></p>
+      <h2 class="c13 c5" id="h.lkzt4tnt9wv"><span class="c21 c11">ADR-002: WebXR-First with Optional Native
+          Builds</span>
+      </h2>
+      <p class="c1 c5"><span class="c2">Determine which virtual reality headset platform(s) the real estate immersive
+          experience will integrate with: proprietary/native (Oculus, Sony Playstation VR) or agnostic (WebXR)</span>
+      </p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <ul class="c24 lst-kix_40his9pmcu3h-0 start">
+        <li class="c14 c5 li-bullet-0"><span class="c29">Context</span><span class="c2">: Stakeholders may lack VR
+            headsets; browse in Chrome/Firefox or mobile.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Decision</span><span class="c2">: WebXR/WebGL as the primary
+            runtime; optional native builds for premium headsets (Meta/SteamVR) when needed.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Alternatives</span><span class="c2">: Native-only; proprietary
+            SDK lock-in (i.e. Oculus, Playstations, etc).</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Consequences</span><span class="c2">:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_40his9pmcu3h-1 start">
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">+Maximum reach and &ldquo;no install&rdquo; trials;
+            consistent with MLS link-out flows.</span></li>
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">-Some advanced effects limited in browsers; dual build
+            overhead if native added.</span></li>
+      </ul>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <h2 class="c5 c13" id="h.i95lkk7qi5km"><span class="c21 c11">ADR-003: Non-Destructive Layering for Staging</span>
+      </h2>
+      <p class="c1 c5"><span class="c2">Determine the best approach for sellers to apply their decorative themes to the
+          property and buyers to apply their furniture layer without the two (or more) layers being in conflict with
+          each other.</span></p>
+      <p class="c1 c5"><span class="c7">&nbsp;</span></p>
+      <ul class="c24 lst-kix_kws72sv11f9j-0 start">
+        <li class="c14 c5 li-bullet-0"><span class="c29">Context</span><span class="c2">: Users apply furniture packs,
+            finishes, and seller &ldquo;themes&rdquo;; need fast &ldquo;try it, undo it&rdquo; experience.</span>
+        </li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Decision</span><span class="c2">: Represent staging as
+            layer/overlays (diffs) over a base scene; never rewrite the base mesh.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Alternatives</span><span class="c2">: (A) Bake a new full scene
+            per variant; (B) Duplicate geometry with visibility toggles only.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c25">Consequences:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_kws72sv11f9j-1 start">
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">+Lightweight downloads; instant preview; clean revert;
+            combinable variants.</span></li>
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">-Requires placement rules/collision checks and asset
+            discipline.</span></li>
+      </ul>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <h2 class="c13 c5" id="h.hp64mo33ahw4"><span class="c21 c11">ADR-004: Unified Scene Pipeline for Mixed
+          Inputs</span>
+      </h2>
+      <p class="c1 c5"><span class="c2">Determine how best to process the inputted imagery so that the scale and
+          orientation of the individual images are normalized to a common standard. Some images may need to be scaled
+          up in size and others may need to be scaled down. This is reminiscent of the scene in Alice in Wonderland
+          when Alice drinks a potion to get smaller and eats a cookie to get bigger until she fits with the scale of
+          the room she&rsquo;s found herself in.</span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <ul class="c24 lst-kix_7mp2l1lp0w9v-0 start">
+        <li class="c14 c5 li-bullet-0"><span class="c29">Context</span><span class="c2">: Inputs include room scans
+            (LiDAR/360), listings, and user furniture.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Decision</span><span class="c2">: Normalize to a common scene
+            graph (metric scale, world origin, axis convention) with importers for LiDAR, photogrammetry, floor
+            plans, and furniture assets.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Alternatives</span><span class="c2">: Ad-hoc per-format
+            handling; vendor-specific pipelines.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Consequences</span><span class="c2">:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_7mp2l1lp0w9v-1 start">
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">+Predictable alignment and nav; easier QA and furniture
+            importers.</span></li>
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">-Upfront work to build/maintain import adapters.</span></li>
+      </ul>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <h2 class="c13 c5" id="h.n0lfwtjxvrbm"><span class="c21 c11">ADR-005: Day/Night via Hybrid Lighting (Prebake +
+          Runtime Tweaks)</span></h2>
+      <p class="c1 c5"><span class="c2">Determine how best to enable the user (typically the buyer) to adjust the
+          lighting
+          of the rooms and/or time of day of the tour. </span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <ul class="c24 lst-kix_jl9gnu8dc9rc-0 start">
+        <li class="c14 c5 li-bullet-0"><span class="c29">Context</span><span class="c2">: Buyers toggle time-of-day
+            during tours (Use Case 1); performance must stay &ge;80 FPS.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Decision</span><span class="c2">: Prebaked lightmaps for key
+            times (dawn/day/evening/night) + runtime exposure/temperature adjustments for fine control.</span></li>
+        <li class="c5 c14 li-bullet-0"><span class="c29">Alternatives</span><span class="c2">: Full dynamic global
+            illumination at runtime.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Consequences</span><span class="c2">:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_jl9gnu8dc9rc-1 start">
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">+Photoreal look with low GPU cost; quick time-of-day
+            swaps.</span></li>
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">-Lightmap storage overhead; limited dynamic shadows from new
+            objects.</span></li>
+      </ul>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <h2 class="c13 c5" id="h.fxkymaxukkkj"><span class="c11 c21">ADR-006: WebRTC for Real-Time Co-Tour
+          (Data+Media)</span></h2>
+      <p class="c1 c5"><span class="c2">Determine how best to enable the buyer and the real estate agent to
+          simultaneously
+          participate in a virtual tour and communicate during the the tour.</span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <ul class="c24 lst-kix_1ckrswmalcl0-0 start">
+        <li class="c14 c5 li-bullet-0"><span class="c29">Context:</span><span class="c2">&nbsp;Co-tours require
+            synchronized movement, 3D annotations, and voice chat across the open Internet.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Decision</span><span class="c2">: Use WebRTC DataChannel for
+            Session/annotation sync and WebRTC Media for voice; Include TURN/ICE for NAT/firewall traversal.</span>
+        </li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Alternatives</span><span class="c2">: Custom TCP/UPD protocols;
+            centralized voice relays only.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Consequences</span><span class="c2">:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_1ckrswmalcl0-1 start">
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">+Low latency, battle-tested, browser-native; meets join
+            &lt;30s.</span></li>
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">-Needs signaling, ICE server ops, and reconnection
+            logic.</span></li>
+      </ul>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <h2 class="c13 c5" id="h.bph2q94uh12p"><span class="c21 c11">ADR-007: MLS integration via Connector + Link Manager
+          +
+          Event Refresh</span></h2>
+      <p class="c1 c5"><span class="c2">Determine the best approach for integrating the immersive experience of the
+          property with the real estate Multiple Listing Service (MLS).</span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <ul class="c24 lst-kix_z2gjmw2cr01y-0 start">
+        <li class="c14 c5 li-bullet-0"><span class="c29">Context</span><span class="c2">: MLS must always link to the
+            latest tour and receive metrics.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Decision</span><span class="c2">: Build an MLS Connector (auth,
+            rate limits), a Property Tour Link Manager, and change detection that triggers regeneration + CDN cache
+            invalidation.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Alternatives</span><span class="c2">: Manual re-uploads;
+            periodic polling only.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Consequences</span><span class="c2">:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_z2gjmw2cr01y-1 start">
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">+Fresh content with minimal ops; consistent URLs; MLS
+            trust.</span></li>
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">-Requires webhook handling and idempotent rebuilds.</span>
+        </li>
+      </ul>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <h2 class="c13 c5" id="h.tdnr9140hvr"><span class="c21 c11">ADR-008: Privacy-Aware Metrics with PII
+          Minimization</span></h2>
+      <p class="c1 c5"><span class="c2">Determine the best way to ensure that the capture of metrics during the tour
+          protects the privacy of the buyers.</span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <ul class="c24 lst-kix_kxaylhuinpft-0 start">
+        <li class="c14 c5 li-bullet-0"><span class="c29">Context</span><span class="c2">: MLS wants download counts,
+            ratings, dwell time; privacy and compliance matter.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Decision:</span><span class="c2">&nbsp;Metrics Collector
+            aggregates event-level data without PII, keyed by property/tour IDs; export summaries only.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Alternatives:</span><span class="c2">&nbsp;Raw event export to
+            MLS; user-level tracking.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Consequences</span><span class="c30 c52">:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_kxaylhuinpft-1 start">
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">+Lower risk; simpler legal posture; useful signals
+            remain.</span></li>
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">-Less granularity for user-level funnels.</span></li>
+      </ul>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <h2 class="c13 c5" id="h.kkfyvm5tlygl"><span class="c21 c11">ADR-009: Security: RBAC + Short-Lived Tokens + Signed
+          URLs</span></h2>
+      <p class="c1 c5"><span class="c2">How best to ensure that the image-related assets are protected from unauthorized
+          access, and that access by specific individuals (prospective buyer, real estate agent, etc.) is quickly and
+          easily authorized.</span></p>
+      <p class="c1 c5"><span class="c7">&nbsp;</span></p>
+      <ul class="c24 lst-kix_tl6430b7s3k2-0 start">
+        <li class="c14 c5 li-bullet-0"><span class="c29">Context</span><span class="c2">: Different roles (buyer, agent,
+            MLS manager); assets include private interior scans.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Decision:</span><span class="c2">&nbsp; Role-Based Access
+            Control (RBAC) with short-lived JSON Web Tokens (JWTs), signed asset URLs, and least-privilege service
+            roles.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Alternatives</span><span class="c2">: Long-lived API keys;
+            shared credentials; open asset buckets.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c25">Consequences:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_tl6430b7s3k2-1 start">
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">+Strong access control; revocable links; auditable
+            actions.</span></li>
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">-Token lifecycle management and clock skew handling.</span>
+        </li>
+      </ul>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <h2 class="c13 c5" id="h.fxo9n9c42rx9"><span class="c21 c11">ADR-010: Encrypted, Tiered Object Storage with
+          Backups/
+          Replicas</span></h2>
+      <p class="c1 c5"><span class="c2">Determine how best to store the imagery (which may range from 2 to 10 GB) for
+          secure yet fast retrieval and high availability.</span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <ul class="c24 lst-kix_bj6apayar48e-0 start">
+        <li class="c14 c5 li-bullet-0"><span class="c29">Context:</span><span class="c2">&nbsp;Large assets (meshes,
+            textures, lightmaps) + versioning + uptime.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Decision</span><span class="c2">: Object storage with
+            encryption at rest, tiering (hot/warm/cold), geo-replicated backups, Content Delivery Network (CDN)
+            fronting for hot assets.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Alternatives:</span><span class="c2">&nbsp;SingleDB blob store;
+            single-region disks.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Consequences</span><span class="c2">:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_bj6apayar48e-1 start">
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">+Scales cheaply; fast CDN delivery; DR/BCP ready.</span>
+        </li>
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">-Needs lifecycle policies and prefetching for a smooth User
+            Experience (UX).</span></li>
+      </ul>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <h2 class="c13 c5" id="h.ds3qqrlp2esb"><span class="c21 c11">ADR-011: Map &amp; Navigation: Room Graph + Mini-Map
+          Overlay</span></h2>
+      <p class="c1 c5"><span class="c2">Identify the best approach to enable the user to navigate among the rooms in an
+          unfamiliar property effectively without getting seasick (a.k.a. &ldquo;cybersickness&rdquo;)</span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <ul class="c24 lst-kix_nev3xkmnotwd-0 start">
+        <li class="c14 c5 li-bullet-0"><span class="c46 c30">Context:</span><span class="c2">&nbsp;Users must orient in
+            unfamiliar interiors.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c46 c30">Decision</span><span class="c2">: Build a room connectivity
+            graph during M1 and expose a mini-map overlay in M2; supports teleport and smooth locomotion.</span>
+        </li>
+        <li class="c14 c5 li-bullet-0"><span class="c46 c30">Alternatives:</span><span class="c2">&nbsp;Free-locomotion
+            only; no map.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c30 c46">Consequences</span><span class="c2">:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_nev3xkmnotwd-1 start">
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">+Faster wayfinding; less motion sickness; better analytics
+            by room.</span></li>
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">-Graph extraction step during preprocessing.</span></li>
+      </ul>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <h2 class="c13 c5" id="h.cxjld18fbf6r"><span class="c21 c11">ADR-012: Controller-Centric Orchestration with Event
+          Triggers</span></h2>
+      <p class="c1 c5"><span class="c2">Determine the best architecture to ensure that the buyer&rsquo;s feedback flows
+          seamlessly back to the Multiple Listing Service (MLS).</span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <ul class="c24 lst-kix_mb2rf4ablur0-0 start">
+        <li class="c14 c5 li-bullet-0"><span class="c29">Context:</span><span class="c2">&nbsp;The high-level design
+            separates Input / Controller / Storage / Output; MLS changes and user edits must ripple reliably.</span>
+        </li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Decision</span><span class="c2">: Keep orchestration in the
+            Controller (session/state/staging rules) and use events to trigger rebuilds, analytics, and cache
+            invalidation.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Alternatives:</span><span class="c2">&nbsp;Tight coupling in
+            clients; periodic cron-only updates.</span></li>
+        <li class="c14 c5 li-bullet-0"><span class="c29">Consequences</span><span class="c52 c30">:</span></li>
+      </ul>
+      <ul class="c24 lst-kix_mb2rf4ablur0-1 start">
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">+Clear responsibilities; predictable flows; easier
+            testing.</span></li>
+        <li class="c18 c5 c20 li-bullet-0"><span class="c2">-Requires event schema/versioning and monitoring.</span>
+        </li>
+      </ul>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+      <p class="c35 c5 c23"><span class="c47 c30 c9"></span></p>
+      <p class="c35 c5 c17"><span class="c47 c30 c9">&nbsp; </span></p>
+      <hr>
+      <p class="c19 c5 c23"><span class="c4 c30"></span></p>
+    </div>
+
+    <!-- SECTION CONCLUSION -->
+    <div id="conclusion" class="page">
+      <h1 class="c10 c5" id="h.57gs59y3sq2d"><span class="c8">8. Conclusion</span></h1>
+      <p class="c15 c5"><span class="c2">The Immersive Real Estate VR Platform successfully maps module architecture and
+          design onto the functional and non-functional requirements of the system with each use case defined earlier
+          directly in earlier sections. The six-module architecture from Environment Builder through to Security &amp;
+          Storage ensures an end-to-end pipeline that transforms property data into an interactive photorealistic
+          experience for buyers, sellers, and agents. Each design consideration and each architectural decision, such
+          as adaptive rendering, cross-platform compatibility via WebXR, real-time co-tours via WebRTC, and MLS
+          integration via event-driven connectors, collectively provide an engaging and reliable solution
+          accomplishing the project goal of remote property evaluation. The final product is a system that not only
+          enhances user convenience and market accessibility but also quantifiable data analytics to stakeholders
+          through privacy-aware data sharing with the MLS.</span></p>
+      <p class="c41 c5"><span class="c2">Even though its strong design alignment, there are still some challenges.
+          Device
+          diversity creates performance variability between VR headsets and mobile platforms, with the need for
+          high-level compatibility testing and optimization. In addition, motion or VR sickness is a usability threat
+          that necessitates precise calibration of frame rate and locomotion settings. Licensing and ethical property
+          information and 3D asset utilization also are ongoing legal and operational challenges, especially where
+          third-party data sets are utilized or seller-provided content is utilized. Alleviating these factors will be
+          essential to maintain trust, adherence, and user acceptance.</span></p>
+      <p class="c5 c41"><span class="c30">Future development would include additional innovation in input and rendering
+          capacity with the inclusion of mobile LiDAR for more seamless environment capture, improved hybrid-lighting
+          techniques for greater realism, and additional testing of the headset to ensure consistent cross-device
+          performance. Additional refinement of the levels of personalization, analytics visualization, and
+          accessibility can make the platform even more accessible and data-driven. Through continuous improvement,
+          the Immersive Real Estate VR Platform can set a new standard for virtual property exploration, bridging
+          physical distance with digital immersion and ensuring security, scalability, and customer experience
+          excellence.</span></p>
+      <p class="c5 c53"><span class="c21 c9">&nbsp;</span></p>
+      <p class="c1 c5 c23"><span class="c7"></span></p>
+    </div>
+  </div>
+</body>
+<script src="navlinks.js"></script>
+
 </html>
